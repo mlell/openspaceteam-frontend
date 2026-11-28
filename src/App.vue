@@ -1,5 +1,12 @@
 <template>
   <div id="main">
+    <label id="language-selector" class="space-font-mono">
+      {{ $t('language') }}:
+      <select :value="$i18n.locale" @change="changeLocale($event.target.value)">
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+      </select>
+    </label>
     <div id="router-view" v-if="!loading">
       <transition name="change-menu-page-backward">
         <router-view></router-view>
@@ -11,6 +18,7 @@
 
 <script>
   import Loading from '@/components/scenes/Loading.vue'
+  import { setLocale } from '@/i18n.js'
 
   export default {
     data () {
@@ -20,6 +28,11 @@
     },
     components: {
       Loading
+    },
+    methods: {
+      changeLocale (locale) {
+        setLocale(locale)
+      }
     }
   }
 </script>
@@ -132,6 +145,18 @@
 
   #main, #router-view {
     height: 100%;
+  }
+
+  #language-selector {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10002;
+    color: white;
+  }
+
+  #language-selector select {
+    font-family: 'Space Mono', monospace;
   }
 
   .change-menu-page-forward-enter-active,

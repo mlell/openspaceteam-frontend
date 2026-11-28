@@ -16,6 +16,7 @@ import Bus from './bus.js'
 import AudioMixin from './audio.js'
 import GeneralMixin from './general.js'
 import VueCircleSlider from 'vue-circle-slider'
+import { i18n } from './i18n.js'
 
 // Global components registration
 Vue.component('icon', Icon)
@@ -37,6 +38,7 @@ Vue.config.productionTip = false
 new Vue({
   el: '#app',
   router,
+  i18n,
   template: '<App/>',
   components: { App },
   mounted () {

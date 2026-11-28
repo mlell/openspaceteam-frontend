@@ -20,25 +20,15 @@
 
   export default {
     data () {
-      return {
-        welcomeText: [
-          'SITUAZIONE CRITICA!\n' +
-          'ATTENERSI AL SEGUENTE PROTOCOLLO:\n\n' +
-          '+ Ogni giocatore possiede dei comandi diversi;\n' +
-          '+ Ad ogni giocatore è assegnato un\'istruzione;\n' +
-          '+ Comunicare l\'istruzione ad alta voce;\n' +
-          '+ Chi possiede il comando relativo ad un\'istruzione è pregato di eseguirla;\n' +
-          '+ Eseguire le istruzioni entro il tempo limite;\n',
-
-          'La collaborazione è fondamentale\n' +
-          'Ricordati di lavorare come una squadra\n' +
-          'Come un vero Spaceteam.\n\n' +
-          'Buon divertimento!'
-        ]
-      }
+      return {}
     },
     components: {
       VueTyper
+    },
+    computed: {
+      welcomeText () {
+        return [this.$t('critical'), this.$t('teamwork')]
+      }
     },
     mounted () {
       // let ac = this.$store.getters.audioContext

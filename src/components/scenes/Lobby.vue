@@ -3,7 +3,7 @@
     <div class="fader" v-if="inIntro"></div>
     <div id="lobby" class="menu-pane separated-container">
       <div>
-        <h1 class="space-font pacchiano">Lobby</h1>
+         <h1 class="space-font pacchiano">{{ $t('lobby') }}</h1>
         <div>
           <div class="separated-container slot" v-for="(slot, index) in slots" :class="{ green: slot !== null && slot.ready }">
             <!-- I don't have enough time to implement this -->
@@ -19,10 +19,10 @@
                   <icon name="spinner" pulse v-else></icon>
                 </span>
                 <span v-if="isOccupied(slot)">
-                  Giocatore {{ index + 1 }}
+                   {{ $t('player', { number: index + 1 }) }}
                 </span>
                 <span v-else>
-                  In attesa...
+                   {{ $t('waiting') }}
                 </span>
                 <span >
                   <icon v-if="slot !== null" :name="slot.ready ? 'check-circle' : 'times-circle'"></icon>
@@ -36,7 +36,7 @@
           <push-button fitted  inline @click="changeLobbySize(-1)" :disabled="this.settings.size <= 2" style="float: left;" :class="settingsColourClass">
             <span><icon name="chevron-left"></icon></span>
           </push-button>
-          <span :class="settingsColourClass">Numero giocatori: {{ settings.size }}</span>
+           <span :class="settingsColourClass">{{ $t('playerCount', { count: settings.size }) }}</span>
           <push-button fitted inline @click="changeLobbySize(+1)" :disabled="this.settings.size >= 4" style="float: right" :class="settingsColourClass">
             <span><icon name="chevron-right"></icon></span>
           </push-button>
@@ -45,12 +45,12 @@
         <div v-if="imHost()" class="lobby-button-container">
           <push-button @click="changeGameType()" :class="{ green: settings.public, orange: !settings.public }">
             <span><icon :name="gameTypeIcon"></icon></span>
-            Tipo partita: {{ gameTypeReadable }}
+             {{ $t('gameType', { type: gameTypeReadable }) }}
           </push-button>
         </div>
 
         <div v-if="!settings.public" class="lobby-button-container">
-          Condividi questo link con gli altri giocatori per invitarli in questa partita
+           {{ $t('shareLink') }}
           <input class="input-field fluid" type="text" :value="lobbyLink" readonly @focus="$event.target.select()">
         </div>
 
@@ -61,14 +61,14 @@
           </push-button>
           <push-button class="blue bold" v-else-if="imHost() && gameCanStart()" @click="startGame()">
             <icon name="play"></icon>
-            Inizia partita!
+             {{ $t('startGame') }}
           </push-button>
         </div>
 
         <div id="exit" class="lobby-button-container">
           <push-button @click="leaveGame()">
             <icon name="sign-out"></icon>
-            Esci
+             {{ $t('leave') }}
           </push-button>
         </div>
       </div>
@@ -217,7 +217,7 @@ export default {
       return this.settings.public ? 'unlock' : 'lock'
     },
     gameTypeReadable () {
-      return this.settings.public ? 'Pubblica' : 'Privata'
+       return this.settings.public ? this.$t('publicGame') : this.$t('privateGame')
     },
     settingsColourClass () {
       return this.settings.public ? 'green' : 'orange'
@@ -226,7 +226,7 @@ export default {
       return this.imReady() ? 'times' : 'check'
     },
     readyText () {
-      return this.imReady() ? 'Non sono ancora pronto' : 'Sono pronto!'
+       return this.imReady() ? this.$t('notReady') : this.$t('ready')
     },
     lobbyLink () {
       return window.location.href

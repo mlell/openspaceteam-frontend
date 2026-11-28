@@ -1,7 +1,7 @@
 <template>
   <div id="loading" class="space-font-mono">
     <div><icon name="cog" spin scale="3"></icon></div>
-    Downloading data
+      {{ $t('downloading') }}
   </div>
 </template>
 

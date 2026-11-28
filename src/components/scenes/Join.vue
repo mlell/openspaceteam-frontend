@@ -37,6 +37,8 @@
 </template>
 
 <script>
+  import { i18n } from '../../i18n'
+
   export default {
     data () {
       return {
@@ -48,7 +50,8 @@
     methods: {
       joinGame (gameID) {
         this.$io.emit('join_game', {
-          'game_id': gameID
+          'game_id': gameID,
+          locale: i18n.locale
         })
       },
       joinLobby () {

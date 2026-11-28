@@ -3,10 +3,29 @@ import Vuex from 'vuex'
 
 Vue.use(Vuex)
 
+// Browsers reject an audio context created during page load. Keep it lazy so
+// the first pointer or keyboard interaction provides the autoplay permission.
+let audioContext = null
+if (typeof window !== 'undefined') {
+  const initializeAudioContext = () => {
+    if (audioContext === null) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext
+      if (AudioContext) {
+        audioContext = new AudioContext()
+      }
+    }
+    if (audioContext !== null && audioContext.state === 'suspended') {
+      audioContext.resume()
+    }
+  }
+  window.addEventListener('pointerdown', initializeAudioContext, { once: true })
+  window.addEventListener('keydown', initializeAudioContext, { once: true })
+}
+
 export default new Vuex.Store({
   state: {
     menuMusicInitialized: false,
-    audioContext: new AudioContext(),
+    audioContext: null,
     socket: {
       connected: false,
       connecting: true
@@ -28,8 +47,8 @@ export default new Vuex.Store({
     uid (state) {
       return state.uid
     },
-    audioContext (state) {
-      return state.audioContext
+    audioContext () {
+      return audioContext
     },
     inGame (state) {
       return state.inGame

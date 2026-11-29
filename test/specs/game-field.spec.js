@@ -19,6 +19,14 @@ describe('GameField control translation, progress, and hazard gestures', () => {
     assert.strictEqual(context.status.Thrust, 1)
   })
 
+  it('reports the next circular slider value while approaching it', () => {
+    const context = createComponentContext(GameField)
+    assert.strictEqual(context.circularSliderValue(0), 0)
+    assert.strictEqual(context.circularSliderValue(29), 3)
+    assert.strictEqual(context.circularSliderValue(30), 3)
+    assert.strictEqual(context.circularSliderValue(39), 4)
+  })
+
   it('decrements and clamps progress while applying threshold colours', () => {
     const context = createComponentContext(GameField, {
       $refs: { progress: { style: {} } }

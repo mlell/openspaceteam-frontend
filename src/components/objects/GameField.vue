@@ -115,7 +115,7 @@
         </div>
 
         <div class="circular-slider-label" v-if="command.type === 'circular_slider'">
-          {{ Math.floor(status[command.name] / 10) }}
+          {{ circularSliderValue(status[command.name]) }}
         </div>
       </div>
     </div>
@@ -283,6 +283,9 @@
       setButtonsSlider (command, n) {
         this.$set(this.status, command.name, n)
       },
+      circularSliderValue (value) {
+        return Math.ceil(value / 10)
+      },
       playIntroOutroSounds(outro) {
         let soundPath = (outro !== undefined && !outro) ? 'wosh-out' : 'wosh'
         this.playSound('sounds/' + soundPath + '.mp3')
@@ -367,7 +370,7 @@
       circularSliderDrag (command) {
         this.playSound('sounds/tick2_' + (Math.floor(Math.random() * 3)) + '.mp3')
         this.sendCommandDebounced(command, (value) => { 
-          return Math.floor(value / 10)
+          return this.circularSliderValue(value)
         })
       }
     },

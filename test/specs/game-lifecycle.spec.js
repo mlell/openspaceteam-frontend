@@ -71,8 +71,9 @@ describe('Game lifecycle and failure-state machine', () => {
 
     bus.$emit('#player_disconnected')
     assert.strictEqual(context.status, DISCONNECTED)
-    bus.$emit('#game_over')
+    bus.$emit('#game_over', { score: 275 })
     assert.strictEqual(context.status, GAME_OVER)
+    assert.strictEqual(context.score, 275)
     assert.deepStrictEqual(sounds, [
       ['play', 'sounds/disconnected.mp3'],
       ['stop', 'sounds/alarm.mp3'],

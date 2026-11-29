@@ -50,6 +50,7 @@
     <div class="bottom centered" v-else-if="gameOver">
       <div><icon class="icon" name="bomb" scale="3"></icon></div>
        <div class="space-font-mono"><span>{{ $t('gameOver') }}</span></div>
+      <div class="space-font-mono score"><span>{{ $t('score', { score: score }) }}</span></div>
       <div class="back-button">
         <push-button class="orange space-font-mono" narrow @click="goToMenu()">
           <span><icon name="frown-o"></icon></span>
@@ -89,7 +90,9 @@
           level: 1,
           modifier: null,
           modifierText: ''
-        }
+        },
+
+        score: 0
       }
     },
     components: {
@@ -151,8 +154,9 @@
 
       this.$bus.$on('#disconnect', this.haltGameDisconnect)
       this.$bus.$on('#player_disconnected', this.haltGameDisconnect)
-      this.$bus.$on('#game_over', () => {
+      this.$bus.$on('#game_over', (data) => {
         this.status = GAME_OVER
+        this.score = data && data.score !== undefined ? data.score : 0
         this.stopSound('sounds/alarm.mp3')
         this.playSound('sounds/gameover.mp3')
       })
@@ -302,9 +306,14 @@
     font-size: 120%;
   }
 
-  .bottom.centered>div:nth-child(3) {
+  .bottom.centered>div:nth-child(3),
+  .bottom.centered>div:nth-child(4) {
     margin: 10px auto;
     width: 25%;
+  }
+
+  .bottom.centered>div.score {
+    width: auto;
   }
 
   .bottom>.fast-forward {

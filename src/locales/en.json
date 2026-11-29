@@ -38,6 +38,7 @@
   "connectionLost": "Connection lost",
   "backToMenu": "Back to menu",
   "gameOver": "Game over",
+  "score": "Score: {score}",
   "critical": "CRITICAL SITUATION!\nFOLLOW THIS PROTOCOL:\n\n+ Each player has different controls;\n+ Each player is assigned an instruction;\n+ Say the instruction out loud;\n+ Whoever has the control for an instruction should execute it;\n+ Execute instructions within the time limit;\n",
   "teamwork": "Teamwork is essential\nRemember to work as a team\nLike a real Spaceteam.\n\nHave fun!"
 }

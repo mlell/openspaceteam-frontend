@@ -38,6 +38,7 @@
   "connectionLost": "Verbindung unterbrochen",
   "backToMenu": "Zurück zum Menü",
   "gameOver": "Spiel vorbei",
+  "score": "Punkte: {score}",
   "critical": "KRITISCHE SITUATION!\nFOLGENDES PROTOKOLL BEFOLGEN:\n\n+ Anweisungen des Bordcomputers ausführen\n+ Das Zeitfenster schließt sich, konzentriert und schnell steuern!\n",
   "teamwork": "Teamwork ist entscheidend\nDenkt daran, als Team zu arbeiten\nWie ein echtes Spaceteam.\n\nViel Spaß!"
 }

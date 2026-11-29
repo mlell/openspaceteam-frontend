@@ -76,19 +76,30 @@
           }'
           :style="flipScale"
         ></vue-slider>
-        <circle-slider
-          v-else-if="command.type === 'circular_slider'"
-          class="circular-slider"
-          @input="circularSliderDrag(command)"
-          v-model="status[command.name]"
-          :circle-width="20"
-          :progress-width="10"
-          :knob-radius="8"
-          :min="command.min"
-          :max="command.max * 10"
-          :side="150"
-          :style="flipScale"
-        ></circle-slider>
+        <div v-else-if="command.type === 'circular_slider'" class="circular-slider-control">
+          <div
+            v-for="value in command.max + 1"
+            :key="value"
+            class="circular-slider-mark"
+            :style="{
+              transform: 'rotate(' + (((value - 1) / command.max * 360) - 90) + 'deg) translateY(-88px)'
+            }"
+          >
+            <span :style="{ transform: 'rotate(' + (90 - ((value - 1) / command.max * 360)) + 'deg)' }">{{ value - 1 }}</span>
+          </div>
+          <circle-slider
+            class="circular-slider"
+            @input="circularSliderDrag(command)"
+            v-model="status[command.name]"
+            :circle-width="20"
+            :progress-width="10"
+            :knob-radius="8"
+            :min="command.min"
+            :max="command.max * 10"
+            :side="150"
+            :style="flipScale"
+          ></circle-slider>
+        </div>
         <div v-else-if="command.type === 'buttons_slider'" style="display: flex;">
           <push-button
             v-for="n in command.max + 1"
@@ -498,6 +509,37 @@
     border-radius: 8px;
     color: #02bd7d;
     line-height: 1;
+  }
+
+  .circular-slider-control {
+    width: 190px;
+    height: 190px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .circular-slider-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 14px;
+    margin: -7px 0 0 -1px;
+    background-color: #34485f;
+    transform-origin: center;
+    color: #b6c7d9;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .circular-slider-mark span {
+    display: block;
+    width: 18px;
+    margin: 17px 0 0 -8px;
   }
 
   .circular-slider, .slider {

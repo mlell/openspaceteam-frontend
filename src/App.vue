@@ -5,6 +5,7 @@
       <select :value="$i18n.locale" @change="changeLocale($event.target.value)">
         <option value="it">Italiano</option>
         <option value="en">English</option>
+        <option value="de">Deutsch</option>
       </select>
     </label>
     <div id="router-view" v-if="!loading">

@@ -2,12 +2,13 @@ import Vue from 'vue'
 import VueI18n from 'vue-i18n'
 import italian from './locales/it.json'
 import english from './locales/en.json'
+import german from './locales/de.json'
 
 Vue.use(VueI18n)
 
 export const DEFAULT_LOCALE = 'it'
-export const SUPPORTED_LOCALES = ['it', 'en']
-export const messages = { it: italian, en: english }
+export const SUPPORTED_LOCALES = ['it', 'en', 'de']
+export const messages = { it: italian, en: english, de: german }
 
 function storage () {
   try {

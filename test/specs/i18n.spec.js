@@ -5,8 +5,9 @@ import { i18n, messages, setLocale } from '@/i18n.js'
 describe('Frontend localization', () => {
   afterEach(() => setLocale('it'))
 
-  it('keeps the Italian and English catalogs in parity', () => {
+  it('keeps all catalogs in key parity', () => {
     assert.deepStrictEqual(Object.keys(messages.en).sort(), Object.keys(messages.it).sort())
+    assert.deepStrictEqual(Object.keys(messages.de).sort(), Object.keys(messages.it).sort())
   })
 
   it('falls back to Italian for an invalid locale', () => {
@@ -22,6 +23,8 @@ describe('Frontend localization', () => {
     assert(vm.subtitle.indexOf('Simulatore collaborativo') !== -1)
     setLocale('en')
     assert.strictEqual(vm.subtitle, 'Collaborative space disaster simulator')
+    setLocale('de')
+    assert.strictEqual(vm.subtitle, 'Kooperativer Weltraum-Katastrophensimulator')
     vm.$destroy()
   })
 })

@@ -19,6 +19,12 @@ function withStorage (value, callback) {
   }
 }
 
+function hasGermanOption (node) {
+  if (!node) return false
+  if (node.tag === 'option' && node.data && node.data.attrs && node.data.attrs.value === 'de') return true
+  return (node.children || []).some(hasGermanOption)
+}
+
 describe('Frontend localization review regressions', () => {
   afterEach(() => setLocale('it'))
 
@@ -35,6 +41,15 @@ describe('Frontend localization review regressions', () => {
     }
   })
 
+  it('loads and persists the German locale', () => {
+    const saved = []
+    withStorage({ getItem: () => 'de', setItem: (...args) => saved.push(args) }, () => {
+      assert.strictEqual(getLocale(), 'de')
+      assert.strictEqual(setLocale('de'), 'de')
+    })
+    assert.deepStrictEqual(saved, [['openspaceteam-locale', 'de']])
+  })
+
   it('keeps in-memory switching when storage writes fail', () => {
     withStorage({ setItem: () => { throw new Error('quota') } }, () => {
       assert.strictEqual(setLocale('en'), 'en')
@@ -45,15 +60,18 @@ describe('Frontend localization review regressions', () => {
   it('keeps interpolation placeholders identical between catalogs', () => {
     Object.keys(messages.it).forEach((key) => {
       assert.deepStrictEqual(placeholders(String(messages.it[key])), placeholders(String(messages.en[key])), key)
+      assert.deepStrictEqual(placeholders(String(messages.it[key])), placeholders(String(messages.de[key])), key)
     })
   })
 
   it('renders the App language selector and changes locale through its interaction', () => {
     assert.strictEqual(typeof App.render, 'function')
     const vm = new Vue({ i18n, data: () => ({ loading: false }), methods: App.methods, render: App.render })
-    assert(vm._render().children.some(child => child.tag === 'label' && child.data && child.data.attrs && child.data.attrs.id === 'language-selector'))
-    vm.changeLocale('en')
-    assert.strictEqual(i18n.locale, 'en')
+    const tree = vm._render()
+    assert(tree.children.some(child => child.tag === 'label' && child.data && child.data.attrs && child.data.attrs.id === 'language-selector'))
+    assert.strictEqual(hasGermanOption(tree), true)
+    vm.changeLocale('de')
+    assert.strictEqual(i18n.locale, 'de')
   })
 
   it('updates WelcomeText messages when the active locale changes', () => {
@@ -62,5 +80,7 @@ describe('Frontend localization review regressions', () => {
     assert(vm.welcomeText[0].indexOf('SITUAZIONE CRITICA') !== -1)
     setLocale('en')
     assert(vm.welcomeText[0].indexOf('CRITICAL SITUATION') !== -1)
+    setLocale('de')
+    assert(vm.welcomeText[0].indexOf('KRITISCHE SITUATION') !== -1)
   })
 })

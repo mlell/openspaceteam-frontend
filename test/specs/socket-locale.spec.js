@@ -14,25 +14,30 @@ function socketSpy () {
 
 describe('Socket locale payloads', () => {
   afterEach(() => setLocale('it'))
+  const locales = ['en', 'de']
 
-  it('sends the selected locale when creating a public or private game', () => {
-    const io = socketSpy()
-    setLocale('en')
-    const vm = { name: 'crew', pub: false, error: false, loading: false, $io: io }
-    Host.methods.submit.call(vm)
-    assert.deepStrictEqual(io.events, [{
-      event: 'create_game',
-      payload: { name: 'crew', public: false, locale: 'en' }
-    }])
+  locales.forEach((locale) => {
+    it('sends the selected locale when creating a game (' + locale + ')', () => {
+      const io = socketSpy()
+      setLocale(locale)
+      const vm = { name: 'crew', pub: false, error: false, loading: false, $io: io }
+      Host.methods.submit.call(vm)
+      assert.deepStrictEqual(io.events, [{
+        event: 'create_game',
+        payload: { name: 'crew', public: false, locale }
+      }])
+    })
   })
 
-  it('sends the selected UI locale when joining a game without changing game locale', () => {
-    const io = socketSpy()
-    setLocale('en')
-    Join.methods.joinGame.call({ $io: io }, 'game-id')
-    assert.deepStrictEqual(io.events, [{
-      event: 'join_game',
-      payload: { game_id: 'game-id', locale: 'en' }
-    }])
+  locales.forEach((locale) => {
+    it('sends the selected UI locale when joining a game (' + locale + ')', () => {
+      const io = socketSpy()
+      setLocale(locale)
+      Join.methods.joinGame.call({ $io: io }, 'game-id')
+      assert.deepStrictEqual(io.events, [{
+        event: 'join_game',
+        payload: { game_id: 'game-id', locale }
+      }])
+    })
   })
 })

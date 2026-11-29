@@ -6,7 +6,7 @@ import german from './locales/de.json'
 
 Vue.use(VueI18n)
 
-export const DEFAULT_LOCALE = 'it'
+export const DEFAULT_LOCALE = 'de'
 export const SUPPORTED_LOCALES = ['it', 'en', 'de']
 export const messages = { it: italian, en: english, de: german }
 

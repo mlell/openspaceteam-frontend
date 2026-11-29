@@ -13,8 +13,8 @@ function socketSpy () {
 }
 
 describe('Socket locale payloads', () => {
-  afterEach(() => setLocale('it'))
-  const locales = ['en', 'de']
+  afterEach(() => setLocale('de'))
+  const locales = ['it', 'en', 'de']
 
   locales.forEach((locale) => {
     it('sends the selected locale when creating a game (' + locale + ')', () => {

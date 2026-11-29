@@ -2,7 +2,7 @@ import Vue from 'vue'
 import assert from 'assert'
 import App from '@/App.vue'
 import WelcomeText from '@/components/objects/WelcomeText.vue'
-import { i18n, messages, getLocale, setLocale } from '@/i18n.js'
+import { DEFAULT_LOCALE, i18n, messages, getLocale, setLocale } from '@/i18n.js'
 
 function placeholders (value) {
   return (value.match(/\{[^}]+\}/g) || []).sort()
@@ -26,19 +26,27 @@ function hasGermanOption (node) {
 }
 
 describe('Frontend localization review regressions', () => {
-  afterEach(() => setLocale('it'))
+  afterEach(() => setLocale('de'))
 
-  it('ignores invalid persisted locales and storage getter failures', () => {
-    withStorage({ getItem: () => 'fr' }, () => assert.strictEqual(getLocale(), 'it'))
-    withStorage(null, () => assert.strictEqual(getLocale(), 'it'))
+  it('uses German when no valid persisted locale is available', () => {
+    assert.strictEqual(DEFAULT_LOCALE, 'de')
+    withStorage({ getItem: () => 'fr' }, () => assert.strictEqual(getLocale(), 'de'))
+    withStorage(null, () => assert.strictEqual(getLocale(), 'de'))
     const throwing = Object.defineProperty({}, 'getItem', { value: () => { throw new Error('denied') } })
-    withStorage(throwing, () => assert.strictEqual(getLocale(), 'it'))
+    withStorage(throwing, () => assert.strictEqual(getLocale(), 'de'))
     Object.defineProperty(window, 'localStorage', { configurable: true, get: () => { throw new Error('denied') } })
     try {
-      assert.strictEqual(getLocale(), 'it')
+      assert.strictEqual(getLocale(), 'de')
     } finally {
       delete window.localStorage
     }
+  })
+
+  it('preserves explicit English and Italian stored preferences', () => {
+    const locales = ['en', 'it']
+    locales.forEach((locale) => {
+      withStorage({ getItem: () => locale }, () => assert.strictEqual(getLocale(), locale))
+    })
   })
 
   it('loads and persists the German locale', () => {
@@ -75,6 +83,7 @@ describe('Frontend localization review regressions', () => {
   })
 
   it('updates WelcomeText messages when the active locale changes', () => {
+    setLocale('it')
     const vm = new Vue({ i18n, computed: WelcomeText.computed, data: WelcomeText.data })
     assert.strictEqual(typeof WelcomeText.computed.welcomeText, 'function')
     assert(vm.welcomeText[0].indexOf('SITUAZIONE CRITICA') !== -1)

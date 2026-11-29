@@ -38,6 +38,6 @@
   "connectionLost": "Verbindung unterbrochen",
   "backToMenu": "Zurück zum Menü",
   "gameOver": "Spiel vorbei",
-  "critical": "KRITISCHE SITUATION!\nFOLGENDES PROTOKOLL BEFOLGEN:\n\n+ Jeder Spieler hat eine andere Steuerung;\n+ Jedem Spieler wird eine Anweisung zugewiesen;\n+ Sagt die Anweisung laut;\n+ Wer die Steuerung für eine Anweisung hat, führt sie aus;\n+ Führt die Anweisungen innerhalb des Zeitlimits aus;\n",
+  "critical": "KRITISCHE SITUATION!\nFOLGENDES PROTOKOLL BEFOLGEN:\n\n+ Anweisungen des Bordcomputers ausführen\n+ Das Zeitfenster schließt sich, konzentriert und schnell steuern!\n",
   "teamwork": "Teamwork ist entscheidend\nDenkt daran, als Team zu arbeiten\nWie ein echtes Spaceteam.\n\nViel Spaß!"
 }

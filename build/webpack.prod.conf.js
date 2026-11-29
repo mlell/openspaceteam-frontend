@@ -39,7 +39,9 @@ const webpackConfig = merge(baseWebpackConfig, {
         }
       },
       sourceMap: config.build.productionSourceMap,
-      parallel: true
+      // The old uglify worker pool leaves child-process handles open after
+      // webpack has finished, so the build command never exits on modern Node.
+      parallel: false
     }),
     // extract css into its own file
     new ExtractTextPlugin({
